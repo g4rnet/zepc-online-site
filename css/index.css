@@ -1,0 +1,12 @@
+/* ==========================================================================
+   ZEPC Online — index.css
+   Home page only. Everything shared lives in base.css and components.css.
+   ========================================================================== */
+
+/* Home hero is larger than other pages */
+.home .hero h1 {
+  font-size: clamp(64px, 17vw, 230px);
+}
+
+/* Home-only: the note sits under a link bar and needs a bit more air */
+.home .note { margin-top: 18px; }

@@ -1,0 +1,192 @@
+/* ==========================================================================
+   ZEPC Online — privacy.css
+   Privacy policy page only: meta strip, TOC + content grid, sections,
+   statement block, list, contact block.
+   ========================================================================== */
+
+/* ---------- Hero size for long title ---------- */
+.privacy .hero h1 {
+  font-size: clamp(56px, 13vw, 180px);
+}
+
+/* ---------- Meta strip under hero ---------- */
+.meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 36px;
+  border-top: var(--hair);
+  border-bottom: var(--hair);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.meta div { padding: 12px 0; }
+.meta div + div {
+  padding-left: 20px;
+  border-left: var(--hair);
+}
+.meta strong {
+  display: block;
+  color: var(--red);
+  font-weight: 400;
+  margin-bottom: 2px;
+}
+
+/* ---------- Two-column page: TOC + content ---------- */
+.page {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+}
+
+/* ---------- Table of contents ---------- */
+.toc {
+  border-right: var(--hair);
+  padding: 40px 28px 40px 0;
+}
+.toc-inner { position: sticky; top: 24px; }
+
+.toc h2 {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 14px;
+}
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc li { border-top: var(--hair); }
+.toc li:last-child { border-bottom: var(--hair); }
+
+.toc a {
+  display: block;
+  padding: 10px 0;
+  font-size: 16px;
+  text-decoration: none;
+  transition: padding .15s ease, color .15s ease;
+}
+.toc a span {
+  font-family: var(--font-mono);
+  color: var(--red);
+  margin-right: 10px;
+}
+.toc a:hover {
+  color: var(--red);
+  padding-left: 6px;
+}
+
+/* ---------- Content sections ---------- */
+.content { min-width: 0; }
+
+section.block {
+  padding: 40px 0 44px clamp(20px, 4vw, 56px);
+  border-bottom: var(--hair);
+}
+section.block:last-child { border-bottom: none; }
+
+section.block h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 4vw, 42px);
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  margin: 0 0 18px;
+}
+section.block h2 .n {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--red);
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+section.block p {
+  margin: 0 0 14px;
+  max-width: 64ch;
+}
+section.block p:last-child { margin-bottom: 0; }
+
+/* ---------- Statement block (the key sentence, in red) ---------- */
+.statement {
+  background: var(--red);
+  color: var(--paper);
+  padding: clamp(24px, 4vw, 40px);
+  margin: 6px 0 22px;
+  border: var(--rule);
+}
+.statement p.big {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.6vw, 40px);
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin: 0;
+  max-width: none;
+}
+
+/* ---------- Bulleted list with red squares ---------- */
+ul.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--hair);
+}
+ul.list li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: var(--hair);
+}
+ul.list li::before {
+  content: "■";
+  color: var(--red);
+  font-size: 14px;
+}
+
+/* ---------- Contact block at the end ---------- */
+.contact-wrap { margin-top: 18px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .page { grid-template-columns: 1fr; }
+  .toc {
+    border-right: none;
+    border-bottom: var(--rule);
+    padding: 24px 0;
+  }
+  .toc-inner { position: static; }
+  .toc ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+  section.block { padding-left: 0; }
+}
+
+@media (max-width: 560px) {
+  .toc ol { grid-template-columns: 1fr; }
+  .meta { grid-template-columns: 1fr; }
+  .meta div + div {
+    padding-left: 0;
+    border-left: none;
+    border-top: var(--hair);
+  }
+  ul.list li { grid-template-columns: 26px 1fr; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .toc { display: none; }
+  .page { display: block; }
+  .statement {
+    background: none;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+  }
+}

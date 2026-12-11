@@ -1,533 +1,93 @@
 <!DOCTYPE html>
 <html lang="uk">
-
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description"
-		content="Служба підтримки мобільного додатку ZEPC Online: зв’язок із розробниками, помилки та пропозиції.">
-	<meta name="robots" content="index, follow">
-	<title>Підтримка — ZEPC Online</title>
-	<style>
-		:root {
-			--paper: #f3f0e8;
-			--ink: #0b0b0b;
-			--red: #e0141c;
-			--rule: 3px solid #0b0b0b;
-			--hair: 1px solid #0b0b0b;
-			--display: Impact, "Arial Narrow Bold", "Arial Black", sans-serif;
-			--body: Georgia, "Times New Roman", serif;
-			--mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
-		}
-
-		*,
-		*::before,
-		*::after {
-			box-sizing: border-box;
-		}
-
-		html {
-			-webkit-text-size-adjust: 100%;
-			scroll-behavior: smooth;
-		}
-
-		body {
-			margin: 0;
-			background: var(--paper);
-			color: var(--ink);
-			font-family: var(--body);
-			font-size: 18px;
-			line-height: 1.6;
-		}
-
-		::selection {
-			background: var(--red);
-			color: var(--paper);
-		}
-
-		a {
-			color: var(--ink);
-			text-decoration: underline;
-			text-decoration-thickness: 2px;
-			text-underline-offset: 4px;
-		}
-
-		a:hover {
-			color: var(--red);
-			text-decoration-color: var(--red);
-		}
-
-		:focus-visible {
-			outline: 3px solid var(--red);
-			outline-offset: 3px;
-		}
-
-		.skip-link {
-			position: absolute;
-			left: -9999px;
-			top: 0;
-			background: var(--red);
-			color: var(--paper);
-			padding: 10px 16px;
-			font-family: var(--mono);
-			text-transform: uppercase;
-			z-index: 100;
-		}
-
-		.skip-link:focus {
-			left: 0;
-		}
-
-		/* ---------- top bar ---------- */
-		.topbar {
-			background: var(--ink);
-			color: var(--paper);
-			font-family: var(--mono);
-			font-size: 13px;
-			letter-spacing: 0.08em;
-			text-transform: uppercase;
-			display: flex;
-			justify-content: space-between;
-			flex-wrap: wrap;
-			gap: 6px 20px;
-			padding: 10px clamp(16px, 4vw, 48px);
-		}
-
-		.topbar a {
-			color: var(--paper);
-			text-decoration: none;
-		}
-
-		.topbar a:hover {
-			color: var(--red);
-		}
-
-		.topbar .dot {
-			color: var(--red);
-		}
-
-		/* ---------- ticker ---------- */
-		.ticker {
-			background: var(--red);
-			color: var(--paper);
-			overflow: hidden;
-			white-space: nowrap;
-			border-bottom: var(--rule);
-			font-family: var(--display);
-			font-size: 22px;
-			text-transform: uppercase;
-			letter-spacing: 0.02em;
-			padding: 8px 0;
-		}
-
-		.ticker-track {
-			display: inline-block;
-			animation: ticker 28s linear infinite;
-		}
-
-		.ticker-track span {
-			padding-right: 32px;
-		}
-
-		@keyframes ticker {
-			from {
-				transform: translateX(0);
-			}
-
-			to {
-				transform: translateX(-50%);
-			}
-		}
-
-		@media (prefers-reduced-motion: reduce) {
-			.ticker-track {
-				animation: none;
-			}
-
-			html {
-				scroll-behavior: auto;
-			}
-		}
-
-		/* ---------- layout ---------- */
-		.wrap {
-			max-width: 1180px;
-			margin: 0 auto;
-			padding: 0 clamp(16px, 4vw, 48px);
-		}
-
-		/* ---------- hero ---------- */
-		.hero {
-			padding: clamp(32px, 6vw, 72px) 0 clamp(28px, 4vw, 48px);
-			border-bottom: var(--rule);
-			position: relative;
-		}
-
-		.hero-kicker {
-			font-family: var(--mono);
-			font-size: 14px;
-			text-transform: uppercase;
-			letter-spacing: 0.1em;
-			margin: 0 0 16px;
-		}
-
-		.hero h1 {
-			font-family: var(--display);
-			font-weight: 400;
-			font-size: clamp(64px, 16vw, 210px);
-			line-height: 0.86;
-			letter-spacing: -0.01em;
-			text-transform: uppercase;
-			margin: 0;
-		}
-
-		.hero h1 .outline {
-			color: transparent;
-			-webkit-text-stroke: 2px var(--ink);
-		}
-
-		.hero h1 .red {
-			color: var(--red);
-		}
-
-		.hero-lead {
-			max-width: 560px;
-			font-size: 22px;
-			line-height: 1.45;
-			margin: 28px 0 0;
-		}
-
-		.stamp {
-			position: absolute;
-			right: clamp(16px, 6vw, 80px);
-			top: clamp(24px, 5vw, 60px);
-			border: 3px solid var(--red);
-			color: var(--red);
-			font-family: var(--display);
-			font-size: 20px;
-			text-transform: uppercase;
-			letter-spacing: 0.06em;
-			padding: 6px 12px;
-			transform: rotate(-6deg);
-			background: var(--paper);
-		}
-
-		/* ---------- sections ---------- */
-		.row {
-			display: grid;
-			grid-template-columns: 180px 1fr;
-			border-bottom: var(--hair);
-		}
-
-		.row-index {
-			font-family: var(--display);
-			font-size: clamp(72px, 10vw, 120px);
-			line-height: 0.9;
-			color: transparent;
-			-webkit-text-stroke: 1.5px var(--ink);
-			padding: 28px 0 0;
-			border-right: var(--hair);
-			padding-right: 20px;
-		}
-
-		.row-body {
-			padding: 32px 0 40px clamp(20px, 4vw, 48px);
-		}
-
-		.row-body h2 {
-			font-family: var(--display);
-			font-weight: 400;
-			font-size: clamp(30px, 4.5vw, 44px);
-			text-transform: uppercase;
-			line-height: 1;
-			letter-spacing: 0.01em;
-			margin: 0 0 16px;
-		}
-
-		.row-body p {
-			margin: 0 0 14px;
-			max-width: 62ch;
-		}
-
-		.row-body p:last-child {
-			margin-bottom: 0;
-		}
-
-		/* ---------- big CTA ---------- */
-		.cta {
-			display: flex;
-			align-items: stretch;
-			justify-content: space-between;
-			background: var(--ink);
-			color: var(--paper);
-			text-decoration: none;
-			margin-top: 22px;
-			font-family: var(--display);
-			text-transform: uppercase;
-			font-size: clamp(20px, 3vw, 30px);
-			letter-spacing: 0.02em;
-			border: 3px solid var(--ink);
-			transition: background-color .12s, color .12s;
-		}
-
-		.cta span.label {
-			padding: 18px 22px;
-			word-break: break-all;
-		}
-
-		.cta span.arrow {
-			display: grid;
-			place-items: center;
-			padding: 0 24px;
-			background: var(--red);
-			color: var(--paper);
-			font-size: 36px;
-			transition: transform .2s ease;
-		}
-
-		.cta:hover {
-			background: var(--red);
-			border-color: var(--red);
-			color: var(--paper);
-		}
-
-		.cta:hover span.arrow {
-			background: var(--ink);
-		}
-
-		.cta:hover span.arrow {
-			transform: translateX(6px);
-		}
-
-		.cta:focus-visible {
-			outline-color: var(--ink);
-		}
-
-		/* ---------- numbered list ---------- */
-		ol.steps {
-			list-style: none;
-			margin: 18px 0 0;
-			padding: 0;
-			counter-reset: s;
-			border-top: var(--hair);
-		}
-
-		ol.steps li {
-			counter-increment: s;
-			display: grid;
-			grid-template-columns: 56px 1fr;
-			gap: 12px;
-			padding: 14px 0;
-			border-bottom: var(--hair);
-		}
-
-		ol.steps li::before {
-			content: counter(s, decimal-leading-zero);
-			font-family: var(--mono);
-			font-size: 15px;
-			color: var(--red);
-			padding-top: 4px;
-		}
-
-		/* ---------- document link ---------- */
-		.doc-link {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			gap: 16px;
-			padding: 18px 0;
-			border-top: var(--rule);
-			border-bottom: var(--rule);
-			text-decoration: none;
-			font-family: var(--display);
-			font-size: clamp(24px, 3.4vw, 36px);
-			text-transform: uppercase;
-			color: var(--ink);
-		}
-
-		.doc-link .arrow {
-			color: var(--red);
-			transition: transform .2s ease;
-		}
-
-		.doc-link:hover {
-			color: var(--red);
-		}
-
-		.doc-link:hover .arrow {
-			transform: translateX(10px);
-		}
-
-		.doc-link:hover {
-			text-decoration: none;
-		}
-
-		/* ---------- footer ---------- */
-		footer {
-			background: var(--ink);
-			color: var(--paper);
-			margin-top: 0;
-			padding: 28px clamp(16px, 4vw, 48px);
-			font-family: var(--mono);
-			font-size: 13px;
-			text-transform: uppercase;
-			letter-spacing: 0.06em;
-			display: flex;
-			justify-content: space-between;
-			flex-wrap: wrap;
-			gap: 10px 24px;
-		}
-
-		footer p {
-			margin: 0;
-		}
-
-		footer .red {
-			color: var(--red);
-		}
-
-		/* ---------- mobile ---------- */
-		@media (max-width: 760px) {
-			body {
-				font-size: 17px;
-			}
-
-			.row {
-				grid-template-columns: 1fr;
-			}
-
-			.row-index {
-				border-right: none;
-				padding: 20px 0 0;
-				font-size: 84px;
-			}
-
-			.row-body {
-				padding: 16px 0 32px;
-			}
-
-			.stamp {
-				position: static;
-				display: inline-block;
-				margin-top: 20px;
-				transform: rotate(-3deg);
-			}
-
-			.hero-lead {
-				font-size: 19px;
-			}
-
-			.cta span.arrow {
-				padding: 0 18px;
-			}
-		}
-
-		@media print {
-			body {
-				background: #fff;
-			}
-
-			.topbar,
-			.ticker,
-			.skip-link,
-			.stamp,
-			.row-index {
-				display: none;
-			}
-
-			.cta {
-				background: none;
-				color: var(--ink);
-				border: 1px solid var(--ink);
-			}
-
-			.cta span.arrow {
-				display: none;
-			}
-
-			footer {
-				background: none;
-				color: var(--ink);
-				border-top: var(--rule);
-			}
-		}
-	</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZEPC Online — студентський додаток для перегляду відкритого розкладу занять і довідкової інформації коледжу.">
+  <meta name="robots" content="index, follow">
+  <title>ZEPC Online — Розклад занять коледжу</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/index.css">
 </head>
+<body class="home">
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
 
-<body>
-	<a class="skip-link" href="#main">Перейти до вмісту</a>
+  <div class="topbar" role="banner">
+    <a class="brand" href="index.html">ZEPC Online</a>
+    <nav aria-label="Головна навігація">
+      <a href="index.html">Головна</a>
+      <a href="support.html">Підтримка</a>
+      <a href="privacy.html">Конфіденційність</a>
+    </nav>
+  </div>
 
-	<div class="topbar" role="banner">
-		<a href="support.html">ZEPC Online</a>
-		<span><span class="dot">■</span> Розклад занять і довідка коледжу</span>
-		<span>Підтримка · 2026</span>
-	</div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Розклад занять ✕ ZEPC Online ✕ Коледж ✕ Розклад занять ✕ ZEPC Online ✕ Коледж ✕</span>
+      <span>Розклад занять ✕ ZEPC Online ✕ Коледж ✕ Розклад занять ✕ ZEPC Online ✕ Коледж ✕</span>
+    </div>
+  </div>
 
-	<div class="ticker" aria-hidden="true">
-		<div class="ticker-track">
-			<span>Служба підтримки ✕ ZEPC Online ✕ Зворотний зв’язок ✕ Служба підтримки ✕ ZEPC Online ✕ Зворотний зв’язок
-				✕</span>
-			<span>Служба підтримки ✕ ZEPC Online ✕ Зворотний зв’язок ✕ Служба підтримки ✕ ZEPC Online ✕ Зворотний зв’язок
-				✕</span>
-		</div>
-	</div>
+  <header class="hero">
+    <div class="wrap">
+      <p class="hero-kicker">Студентський проєкт / Головна</p>
+      <h1>ZEPC<br><span class="outline">Online</span><span class="red">.</span></h1>
+      <p class="hero-lead">Додаток для зручного перегляду відкритого розкладу занять і довідкової інформації коледжу.</p>
+    </div>
+  </header>
 
-	<main id="main">
-		<header class="hero">
-			<div class="wrap">
-				<p class="hero-kicker">Довідковий центр / Розділ 01</p>
-				<h1>Під&shy;тримка<br><span class="outline">ZEPC</span> <span class="red">.</span></h1>
-				<p class="hero-lead">Офіційний додаток для перегляду розкладу занять і довідкової інформації коледжу. Знайшли
-					помилку, маєте пропозицію чи питання — напишіть нам.</p>
-				<div class="stamp" aria-hidden="true">Відповідаємо<br>на кожен лист</div>
-			</div>
-		</header>
+  <main id="main">
+    <div class="wrap">
 
-		<div class="wrap">
-			<section class="row" aria-labelledby="contact-title">
-				<div class="row-index" aria-hidden="true">01</div>
-				<div class="row-body">
-					<h2 id="contact-title">Зв’язок</h2>
-					<p>Пишіть на пошту напряму. Лист піде розробникам, без форм і зайвих кроків.</p>
-					<a class="cta"
-						href="mailto:makarenkotimur2910@gmail.com?subject=ZEPC%20Online%20%E2%80%94%20%D0%B7%D0%B2%D0%B5%D1%80%D0%BD%D0%B5%D0%BD%D0%BD%D1%8F">
-						<span class="label">makarenkotimur2910@gmail.com</span>
-						<span class="arrow" aria-hidden="true">→</span>
-					</a>
-				</div>
-			</section>
+      <section class="row" aria-labelledby="about-title">
+        <div class="row-index" aria-hidden="true">01</div>
+        <div class="row-body">
+          <h2 id="about-title">Про проєкт</h2>
+          <p>Додаток створили студенти-ентузіасти Кирило Величко та Тимур Макаренко. Він не є офіційним застосунком коледжу.</p>
+          <div class="credits mt">
+            <div><strong>Розробка додатку</strong>Кирило Величко<br>Тимур Макаренко</div>
+            <div><strong>Розробка вебсайту</strong>Тимур Макаренко</div>
+          </div>
+        </div>
+      </section>
 
-			<section class="row" aria-labelledby="report-title">
-				<div class="row-index" aria-hidden="true">02</div>
-				<div class="row-body">
-					<h2 id="report-title">Що вказати</h2>
-					<p>Чим точніший опис, тим швидше знайдемо причину. Додайте до звернення:</p>
-					<ol class="steps">
-						<li>Версію Додатку.</li>
-						<li>Модель пристрою та версію операційної системи.</li>
-						<li>Опис проблеми і кроки, після яких вона з’являється.</li>
-						<li>Скриншот, якщо це доречно.</li>
-					</ol>
-				</div>
-			</section>
+      <section class="row" aria-labelledby="source-title">
+        <div class="row-index" aria-hidden="true">02</div>
+        <div class="row-body">
+          <h2 id="source-title">Джерело даних</h2>
+          <p>Розклад і довідкові відомості беруться з відкритих сторінок офіційного вебсайту коледжу.</p>
+          <a class="bar mt" href="https://college.zp.ua/" target="_blank" rel="noopener noreferrer">
+            <span>college.zp.ua<small>Офіційний вебсайт коледжу (відкриється у новій вкладці)</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="note">Ми не належимо до коледжу і не відповідаємо за його сторінки. Актуальність розкладу визначає сам коледж.</div>
+        </div>
+      </section>
 
-			<section class="row" aria-labelledby="docs-title">
-				<div class="row-index" aria-hidden="true">03</div>
-				<div class="row-body">
-					<h2 id="docs-title">Документи</h2>
-					<a class="doc-link" href="privacy.html">
-						<span>Політика конфіденційності</span>
-						<span class="arrow" aria-hidden="true">→</span>
-					</a>
-				</div>
-			</section>
-		</div>
-	</main>
+      <section class="row" aria-labelledby="nav-title">
+        <div class="row-index" aria-hidden="true">03</div>
+        <div class="row-body">
+          <h2 id="nav-title">Розділи сайту</h2>
+          <a class="bar" href="support.html">
+            <span>Підтримка<small>Зв’язок із розробниками, помилки та пропозиції</small></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="bar" href="privacy.html">
+            <span>Політика конфіденційності<small>Які дані обробляються і як</small></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
 
-	<footer>
-		<p>© 2026 ZEPC Online</p>
-		<p>Розробник <span class="red">■</span> Тимур Макаренко та Величко Кирил</p>
-	</footer>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 ZEPC Online</p>
+    <p><a href="support.html">Підтримка</a> · <a href="privacy.html">Конфіденційність</a></p>
+    <p>Вебсайт розробив Тимур Макаренко <span class="red">■</span> Додаток: Кирило Величко та Тимур Макаренко</p>
+  </footer>
 </body>
-
 </html>
